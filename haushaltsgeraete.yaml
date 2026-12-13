@@ -1,0 +1,747 @@
+blueprint:
+  name: Haushaltsgeräte
+  description: >-
+    Shows the power of up to 5 household appliances on Ulanzi TC002 displays
+    running AWTRIX NG while a toggle helper is on.
+  domain: automation
+  author: Benjen Zareth
+  source_url: https://github.com/Bevolf/AWTRIX-NG-Haushaltsgeraete/blob/main/haushaltsgeraete.yaml
+  homeassistant:
+    min_version: 2025.2.0
+  input:
+    awtrix_displays:
+      name: AWTRIX Displays
+      description: >-
+        Target TC002 displays. HA discovery must be enabled on each device.
+      selector:
+        device: {filter: [{integration: mqtt, manufacturer: Blueforcer}], multiple: true}
+      default: []
+    extra_prefixes:
+      name: Extra MQTT prefixes
+      description: >-
+        Optional. MQTT prefixes of displays that are not in Home Assistant.
+      selector:
+        text: {multiple: true}
+      default: []
+    app_name_input:
+      name: App Name
+      description: >-
+        Unique app name. Letters, digits, - and _ only, up to 32 characters.
+      selector:
+        text:
+    toggle_helper:
+      name: Toggle Helper
+      description: >-
+        Turns the app on or off.
+      selector:
+        entity: {filter: [{domain: input_boolean}]}
+    my_icon:
+      name: Icon
+      description: >-
+        Icon name, ID or PNG/JPEG web address (16 x 16 box). Empty for no icon.
+      selector:
+        text:
+      default: ''
+    icon_mode:
+      name: Push Icon
+      description: >-
+        Only applies to "One large line" with "Enlarge apps" on.
+      selector:
+        select:
+              mode: dropdown
+              options:
+              - {label: "Icon doesn't move", value: "fixed"}
+              - {label: "Icon moves with text and will not appear again", value: "pushOnce"}
+              - {label: "Icon moves with text but appears again when the text starts", value: "push"}
+      default: push
+    enlarged_icon:
+      name: Enlarged Icon (Optional)
+      description: >-
+        8 x 8 icon used instead of the main Icon when shown at double size.
+      selector:
+        text:
+      default: ''
+    icon_width:
+      name: Icon Width (Optional)
+      description: >-
+        1 - 50, empty = 16.
+      selector:
+        text: {type: number}
+      default: ''
+    icon_height:
+      name: Icon Height (Optional)
+      description: >-
+        1 - 16, empty = 16.
+      selector:
+        text: {type: number}
+      default: ''
+    top_line_section:
+      name: Top line
+      icon: mdi:format-align-top
+      collapsed: false
+      input:
+        top_sensor:
+          name: Top Line Sensor
+          description: >-
+            Optional. State with unit is shown on the top line.
+          selector:
+            entity: {filter: [{domain: [sensor, binary_sensor, media_player, input_text, input_number, input_select]}]}
+          default: []
+        top_text:
+          name: Top Line Text
+          description: >-
+            Fixed text or template. Has priority over the sensor.
+          selector:
+            text:
+          default: ''
+        top_icon:
+          name: Top Line Icon (Optional)
+          description: >-
+            8 x 8 icon at the left of the top line.
+          selector:
+            text:
+          default: ''
+        top_icon_right:
+          name: Top Line Icon rechts (Optional)
+          description: >-
+            8 x 8 Icon ganz rechts in der oberen Zeile.
+          selector:
+            text:
+          default: ''
+        top_font:
+          name: Top Line Font
+          selector:
+            select:
+              mode: dropdown
+              options:
+                  - {label: Small (default), value: small}
+                  - {label: Large, value: large}
+                  - {label: Matrix Light 6, value: matrix-light6}
+                  - {label: Matrix Light 6x, value: matrix-light6x}
+                  - {label: Matrix Light 8, value: matrix-light8}
+                  - {label: Matrix Light 8x, value: matrix-light8x}
+                  - {label: Matrix Light 8x6, value: matrix-light8x6}
+                  - {label: Matrix Chunky 6, value: matrix-chunky6}
+                  - {label: Matrix Chunky 6x, value: matrix-chunky6x}
+                  - {label: Matrix Chunky 8, value: matrix-chunky8}
+                  - {label: Matrix Chunky 8x, value: matrix-chunky8x}
+                  - {label: Matrix Chunky 8x6, value: matrix-chunky8x6}
+          default: small
+        top_color:
+          name: Top Line Color
+          selector:
+            color_rgb:
+          default: [255, 255, 255]
+        top_bg_color:
+          name: Top Line Background Color
+          description: >-
+            Black means no line background.
+          selector:
+            color_rgb:
+          default: [0, 0, 0]
+        top_rainbow:
+          name: Top Line Rainbow Colors
+          selector:
+            boolean:
+          default: false
+        top_threshold_value:
+          name: Top Line - Threshold Value (Optional)
+          description: >-
+            Below this number the Low color is used, otherwise the High color. Empty = Top Line Color.
+          selector:
+            text:
+          default: ''
+        top_low_color:
+          name: Top Line - Low-value color
+          selector:
+            color_rgb:
+          default: [255, 255, 255]
+        top_high_color:
+          name: Top Line - High-value color
+          selector:
+            color_rgb:
+          default: [255, 255, 255]
+    bottom_line_section:
+      name: Bottom line
+      icon: mdi:format-align-bottom
+      collapsed: false
+      input:
+        power_1:
+          name: Leistungssensor 1
+          description: >-
+            Optional. Leistung eines Geräts.
+          selector:
+            entity: {filter: [{domain: [sensor, input_number, number]}]}
+          default: []
+        power_2:
+          name: Leistungssensor 2
+          description: >-
+            Optional. Leistung eines Geräts.
+          selector:
+            entity: {filter: [{domain: [sensor, input_number, number]}]}
+          default: []
+        power_3:
+          name: Leistungssensor 3
+          description: >-
+            Optional. Leistung eines Geräts.
+          selector:
+            entity: {filter: [{domain: [sensor, input_number, number]}]}
+          default: []
+        power_4:
+          name: Leistungssensor 4
+          description: >-
+            Optional. Leistung eines Geräts.
+          selector:
+            entity: {filter: [{domain: [sensor, input_number, number]}]}
+          default: []
+        power_5:
+          name: Leistungssensor 5
+          description: >-
+            Optional. Leistung eines Geräts.
+          selector:
+            entity: {filter: [{domain: [sensor, input_number, number]}]}
+          default: []
+        bottom_text:
+          name: Bottom Line Text
+          description: >-
+            Fester Text oder Template. Hat Vorrang vor den Leistungssensoren.
+          selector:
+            text:
+          default: ''
+        bottom_icon:
+          name: Bottom Line Icon (Optional)
+          description: >-
+            8 x 8 Icon links in der unteren Zeile.
+          selector:
+            text:
+          default: ''
+        bottom_icon_right:
+          name: Bottom Line Icon rechts (Optional)
+          description: >-
+            8 x 8 Icon ganz rechts in der unteren Zeile.
+          selector:
+            text:
+          default: ''
+        bottom_font:
+          name: Bottom Line Font
+          selector:
+            select:
+              mode: dropdown
+              options:
+                  - {label: Small (default), value: small}
+                  - {label: Large, value: large}
+                  - {label: Matrix Light 6, value: matrix-light6}
+                  - {label: Matrix Light 6x, value: matrix-light6x}
+                  - {label: Matrix Light 8, value: matrix-light8}
+                  - {label: Matrix Light 8x, value: matrix-light8x}
+                  - {label: Matrix Light 8x6, value: matrix-light8x6}
+                  - {label: Matrix Chunky 6, value: matrix-chunky6}
+                  - {label: Matrix Chunky 6x, value: matrix-chunky6x}
+                  - {label: Matrix Chunky 8, value: matrix-chunky8}
+                  - {label: Matrix Chunky 8x, value: matrix-chunky8x}
+                  - {label: Matrix Chunky 8x6, value: matrix-chunky8x6}
+          default: small
+        bottom_color:
+          name: Bottom Line Color
+          selector:
+            color_rgb:
+          default: [255, 255, 255]
+        bottom_bg_color:
+          name: Bottom Line Background Color
+          description: >-
+            Black means no line background.
+          selector:
+            color_rgb:
+          default: [0, 0, 0]
+        bottom_rainbow:
+          name: Bottom Line Rainbow Colors
+          selector:
+            boolean:
+          default: false
+        bottom_threshold_value:
+          name: Bottom Line - Threshold Value (Optional)
+          description: >-
+            Verglichen wird die Summe aller gewählten Leistungssensoren in Watt. Leer = Bottom Line Color.
+          selector:
+            text:
+          default: ''
+        bottom_low_color:
+          name: Bottom Line - Low-value color
+          selector:
+            color_rgb:
+          default: [255, 255, 255]
+        bottom_high_color:
+          name: Bottom Line - High-value color
+          selector:
+            color_rgb:
+          default: [255, 255, 255]
+    layout_section:
+      name: Layout options
+      icon: mdi:view-dashboard-outline
+      collapsed: true
+      input:
+        display_mode:
+          name: Display Mode
+          description: >-
+            One large line shows only the icon and the top line.
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - {label: "Two lines", value: "two"}
+              - {label: "One large line", value: "one"}
+          default: two
+        text_align:
+          name: Text Alignment
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - {label: "Left", value: "start"}
+              - {label: "Center", value: "center"}
+              - {label: "Right", value: "end"}
+          default: start
+        text_case:
+          name: Text Case
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - {label: "Use global setting", value: "inherit"}
+              - {label: "Force Uppercase", value: "upper"}
+              - {label: "Show as you entered it", value: "asTyped"}
+          default: inherit
+        background_color:
+          name: Background Color
+          selector:
+            color_rgb:
+          default: [0, 0, 0]
+        use_gradient:
+          name: Background Gradient
+          selector:
+            boolean:
+          default: false
+        gradient_top:
+          name: Gradient Top Color
+          selector:
+            color_rgb:
+          default: [0, 0, 80]
+        gradient_bottom:
+          name: Gradient Bottom Color
+          selector:
+            color_rgb:
+          default: [0, 0, 0]
+        effect:
+          name: Effect
+          description: >-
+            Replaces the background color.
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - {label: "None", value: ""}
+              - {label: "BrickBreaker", value: "BrickBreaker"}
+              - {label: "Checkerboard", value: "Checkerboard"}
+              - {label: "ColorWaves", value: "ColorWaves"}
+              - {label: "Fade", value: "Fade"}
+              - {label: "Fireworks", value: "Fireworks"}
+              - {label: "LookingEyes", value: "LookingEyes"}
+              - {label: "Matrix", value: "Matrix"}
+              - {label: "MovingLine", value: "MovingLine"}
+              - {label: "PingPong", value: "PingPong"}
+              - {label: "Pacifica", value: "Pacifica"}
+              - {label: "Plasma", value: "Plasma"}
+              - {label: "PlasmaCloud", value: "PlasmaCloud"}
+              - {label: "Radar", value: "Radar"}
+              - {label: "Ripple", value: "Ripple"}
+              - {label: "Snake", value: "Snake"}
+              - {label: "SwirlIn", value: "SwirlIn"}
+              - {label: "SwirlOut", value: "SwirlOut"}
+              - {label: "TheaterChase", value: "TheaterChase"}
+              - {label: "TwinklingStars", value: "TwinklingStars"}
+          default: ''
+    advanced_section:
+      name: Advanced options
+      icon: mdi:cog
+      collapsed: true
+      input:
+        repeat:
+          name: Repeat
+          description: >-
+            0 = use duration.
+          selector:
+            text:
+          default: '0'
+        duration:
+          name: Duration (in seconds)
+          description: >-
+            0 = global app time.
+          selector:
+            text:
+          default: '0'
+        lifetime:
+          name: Lifetime (in seconds)
+          description: >-
+            0 = infinite.
+          selector:
+            text:
+          default: '0'
+        lifetime_expiry:
+          name: On lifetime expiry
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - {label: "Remove the app", value: "remove"}
+              - {label: "Mark the app as stale", value: "mark"}
+          default: remove
+        switch_to_app:
+          name: Switch to app on value change
+          description: >-
+            Vorsicht bei Leistungssensoren, die sich oft ändern.
+          selector:
+            boolean:
+          default: false
+        refresh_every_minute:
+          name: Refresh every minute
+          description: >-
+            Für Templates, die andere Entitäten lesen.
+          selector:
+            boolean:
+          default: false
+        scroll:
+          name: Scroll the text?
+          selector:
+            boolean:
+          default: true
+        scrollspeed:
+          name: Scroll Speed Percentage
+          selector:
+            number: {mode: slider, min: 0, max: 200}
+          default: 100
+
+mode: queued
+max: 60
+max_exceeded: silent
+
+triggers:
+  - {trigger: state, entity_id: !input toggle_helper, to: 'on', id: 'On'}
+  - {trigger: state, entity_id: !input toggle_helper, to: 'off', id: 'Off'}
+  - {trigger: state, entity_id: !input top_sensor, id: Changes}
+  - {trigger: state, entity_id: !input power_1, id: Changes}
+  - {trigger: state, entity_id: !input power_2, id: Changes}
+  - {trigger: state, entity_id: !input power_3, id: Changes}
+  - {trigger: state, entity_id: !input power_4, id: Changes}
+  - {trigger: state, entity_id: !input power_5, id: Changes}
+  - {trigger: time_pattern, minutes: /1, id: Refresh}
+
+variables:
+  device_ids: !input awtrix_displays
+  app_name_raw: !input app_name_input
+  extra_prefixes: !input extra_prefixes
+  my_icon: !input my_icon
+  icon_mode: !input icon_mode
+  enlarged_icon: !input enlarged_icon
+  icon_width_input: !input icon_width
+  icon_height_input: !input icon_height
+  top_sensor_input: !input top_sensor
+  top_text: !input top_text
+  top_icon: !input top_icon
+  top_icon_right: !input top_icon_right
+  top_font: !input top_font
+  top_color: !input top_color
+  top_bg_color: !input top_bg_color
+  top_bg_enabled: "{{ (top_bg_color | map('int') | list) != [0, 0, 0] }}"
+  top_rainbow: !input top_rainbow
+  top_threshold_input: !input top_threshold_value
+  top_threshold_value: "{{ top_threshold_input | string | trim | replace(',', '.') }}"
+  top_use_threshold: "{{ top_threshold_value | string | is_number }}"
+  top_low_color: !input top_low_color
+  top_high_color: !input top_high_color
+  power_1: !input power_1
+  power_2: !input power_2
+  power_3: !input power_3
+  power_4: !input power_4
+  power_5: !input power_5
+  bottom_text: !input bottom_text
+  bottom_icon: !input bottom_icon
+  bottom_icon_right: !input bottom_icon_right
+  bottom_font: !input bottom_font
+  bottom_color: !input bottom_color
+  bottom_bg_color: !input bottom_bg_color
+  bottom_bg_enabled: "{{ (bottom_bg_color | map('int') | list) != [0, 0, 0] }}"
+  bottom_rainbow: !input bottom_rainbow
+  bottom_threshold_input: !input bottom_threshold_value
+  bottom_threshold_value: "{{ bottom_threshold_input | string | trim | replace(',', '.') }}"
+  bottom_use_threshold: "{{ bottom_threshold_value | string | is_number }}"
+  bottom_low_color: !input bottom_low_color
+  bottom_high_color: !input bottom_high_color
+  display_mode: !input display_mode
+  text_align: !input text_align
+  text_case: !input text_case
+  background_color: !input background_color
+  use_gradient: !input use_gradient
+  gradient_top: !input gradient_top
+  gradient_bottom: !input gradient_bottom
+  effect: !input effect
+  my_repeat: !input repeat
+  my_duration: !input duration
+  my_lifetime: !input lifetime
+  lifetime_expiry: !input lifetime_expiry
+  switch_to_app: !input switch_to_app
+  refresh_every_minute: !input refresh_every_minute
+  scrolling: !input scroll
+  scroll_speed: !input scrollspeed
+  targets: >-
+    {% set ns = namespace(t=[]) %}
+    {% for device_id in device_ids %}
+      {% set found = device_entities(device_id) | select('search', 'mqtt_prefix') | list %}
+      {% if found %}{% set ns.t = ns.t + [states(found[0])] %}{% endif %}
+    {% endfor %}
+    {% set ns.t = ns.t + (extra_prefixes | list) %}
+    {{ ns.t | map('trim') | reject('in', ['', 'unknown', 'unavailable']) | unique | list }}
+  top_sensor: >-
+    {% set s = top_sensor_input %}
+    {{ s if s is string else (s | first if (s is sequence and s | count > 0) else '') }}
+  app_name: "{{ (app_name_raw | string | trim | regex_replace('[^A-Za-z0-9_-]', '_'))[:32] }}"
+  top_source: >-
+    {%- if top_text | string | trim != '' -%}text
+    {%- elif top_sensor != '' -%}sensor
+    {%- else -%}none{%- endif -%}
+  top_value: >-
+    {%- if top_source == 'text' -%}{{ top_text }}
+    {%- elif top_source == 'sensor' -%}{{ states(top_sensor, rounded=True, with_unit=True) }}
+    {%- endif -%}
+  top_number: >-
+    {%- if top_source == 'sensor' -%}{{ states(top_sensor) | float(0) }}
+    {%- else -%}{{ (top_value | string | select('in', '.-0123456789') | join) | float(0) }}{%- endif -%}
+  power_sensors: >-
+    {{ [power_1, power_2, power_3, power_4, power_5] | select('string') | reject('eq', '') | list }}
+  power_text: >-
+    {% set ns = namespace(t=[]) %}
+    {% for e in power_sensors %}
+      {% set ns.t = ns.t + [states(e, rounded=True, with_unit=True) if is_number(states(e)) else '-'] %}
+    {% endfor %}
+    {{ ns.t | join(' | ') }}
+  power_total: >-
+    {% set ns = namespace(w=0) %}
+    {% for e in power_sensors %}
+      {% if is_number(states(e)) %}
+        {% set factor = 1000 if state_attr(e, 'unit_of_measurement') == 'kW' else 1 %}
+        {% set ns.w = ns.w + (states(e) | float) * factor %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.w | round(1) }}
+  bottom_source: >-
+    {%- if bottom_text | string | trim != '' -%}text
+    {%- elif power_sensors | count > 0 -%}power
+    {%- else -%}none{%- endif -%}
+  bottom_value: >-
+    {%- if bottom_source == 'text' -%}{{ bottom_text }}
+    {%- elif bottom_source == 'power' -%}{{ power_text }}
+    {%- endif -%}
+  bottom_number: >-
+    {%- if bottom_source == 'power' -%}{{ power_total }}
+    {%- else -%}{{ (bottom_value | string | select('in', '.-0123456789') | join) | float(0) }}{%- endif -%}
+  one_line: "{{ display_mode == 'one' or bottom_source == 'none' }}"
+  layout_payload: >-
+    {% set has_icon = my_icon | string | trim != '' %}
+    {% set iw = icon_width_input | string | trim | int(0) %}
+    {% set ih = icon_height_input | string | trim | int(0) %}
+    {% set icon_w = [iw if iw > 0 else 16, 50] | min %}
+    {% set icon_h = [ih if ih > 0 else 16, 16] | min %}
+    {% set icon_y = ((16 - icon_h) / 2) | int %}
+    {% set text_x = (icon_w + 1) if has_icon else 0 %}
+    {% set text_w = 52 - text_x %}
+    {% set scroll = 'static' if not scrolling else {'speed': scroll_speed | int(100)} %}
+    {% set ns = namespace(regions=[]) %}
+    {% if has_icon %}
+      {% set ns.regions = ns.regions + [{'id': 'icon', 'box': [0, icon_y, icon_w, icon_h], 'icon': my_icon | string | trim}] %}
+    {% endif %}
+    {% set has_top_icon = top_icon | string | trim not in ['', 'None'] and text_w >= 10 %}
+    {% if has_top_icon %}
+      {% set ns.regions = ns.regions + [{'id': 'top_icon', 'box': [text_x, 4 if one_line else 0, 8, 8], 'icon': top_icon | string | trim, 'align': 'start', 'valign': 'center'}] %}
+    {% endif %}
+    {% set top_shift = 9 if has_top_icon else 0 %}
+    {% set has_right = top_icon_right | string | trim not in ['', 'None'] and text_w - top_shift >= 10 %}
+    {% if has_right %}
+      {% set ns.regions = ns.regions + [{'id': 'top_icon_right', 'box': [44, 4 if one_line else 0, 8, 8], 'icon': top_icon_right | string | trim}] %}
+    {% endif %}
+    {% set top_cut = 9 if has_right else 0 %}
+    {% set has_bottom_icon = bottom_icon | string | trim not in ['', 'None'] and text_w >= 10 and not one_line %}
+    {% if has_bottom_icon %}
+      {% set ns.regions = ns.regions + [{'id': 'bottom_icon', 'box': [text_x, 8, 8, 8], 'icon': bottom_icon | string | trim, 'align': 'start', 'valign': 'center'}] %}
+    {% endif %}
+    {% set bottom_shift = 9 if has_bottom_icon else 0 %}
+    {% set has_bottom_right = bottom_icon_right | string | trim not in ['', 'None'] and text_w - bottom_shift >= 10 and not one_line %}
+    {% if has_bottom_right %}
+      {% set ns.regions = ns.regions + [{'id': 'bottom_icon_right', 'box': [44, 8, 8, 8], 'icon': bottom_icon_right | string | trim}] %}
+    {% endif %}
+    {% set bottom_cut = 9 if has_bottom_right else 0 %}
+    {% set lines = [
+      {'id': 'top', 'y': 0, 'h': 16 if one_line else 8, 'skip': false, 'shift': top_shift, 'cut': top_cut,
+       'source': top_source, 'value': top_value, 'number': top_number | float(0), 'font': top_font,
+       'color': top_color, 'rainbow': top_rainbow, 'use_threshold': top_use_threshold,
+       'threshold': top_threshold_value | float(0), 'low': top_low_color, 'high': top_high_color},
+      {'id': 'bottom', 'y': 8, 'h': 8, 'skip': one_line, 'shift': bottom_shift, 'cut': bottom_cut,
+       'source': bottom_source, 'value': bottom_value, 'number': bottom_number | float(0), 'font': bottom_font,
+       'color': bottom_color, 'rainbow': bottom_rainbow, 'use_threshold': bottom_use_threshold,
+       'threshold': bottom_threshold_value | float(0), 'low': bottom_low_color, 'high': bottom_high_color}
+    ] %}
+    {% for l in lines %}
+      {% set v = l.value %}
+      {% set is_list = v is sequence and v is not string and v is not mapping %}
+      {% set t = v if is_list else (v | string | trim) %}
+      {% if not l.skip and l.source != 'none' and (is_list or t != '') %}
+        {% if l.rainbow %}{% set c = 'palette' %}
+        {% elif l.use_threshold %}{% set c = l.low if l.number < l.threshold else l.high %}
+        {% else %}{% set c = l.color %}{% endif %}
+        {% set region = {'id': l.id, 'box': [text_x + l.shift, l.y, text_w - l.shift - l.cut, l.h], 'text': t,
+          'font': l.font, 'color': c, 'align': text_align, 'valign': 'center', 'textCase': text_case, 'scroll': scroll} %}
+        {% if l.rainbow %}{% set region = dict(region, palette='Rainbow') %}{% endif %}
+        {% set ns.regions = ns.regions + [region] %}
+      {% endif %}
+    {% endfor %}
+    {% set gradient_on = use_gradient and effect | string | trim == '' %}
+    {% if gradient_on %}
+      {% set g = namespace(cmds=[]) %}
+      {% for y in range(16) %}
+        {% set row = namespace(rgb=[]) %}
+        {% for i in [0, 1, 2] %}
+          {% set row.rgb = row.rgb + [(gradient_top[i] + (gradient_bottom[i] - gradient_top[i]) * y / 15) | round(0) | int] %}
+        {% endfor %}
+        {% set g.cmds = g.cmds + [['line', 0, y, 51, y, row.rgb]] %}
+      {% endfor %}
+      {% set ns.regions = [{'id': 'background', 'box': [0, 0, 52, 16], 'draw': g.cmds}] + ns.regions %}
+    {% endif %}
+    {% set lb = namespace(r=[]) %}
+    {% set top_h = 16 if one_line else 8 %}
+    {% set bg_x = icon_w if has_icon else 0 %}
+    {% set bg_w = 52 - bg_x %}
+    {% if top_bg_enabled %}
+      {% set lb.r = lb.r + [{'id': 'top_bg', 'box': [bg_x, 0, bg_w, top_h], 'draw': [['rectFill', 0, 0, bg_w, top_h, top_bg_color]]}] %}
+    {% endif %}
+    {% if bottom_bg_enabled and not one_line %}
+      {% set lb.r = lb.r + [{'id': 'bottom_bg', 'box': [bg_x, 8, bg_w, 8], 'draw': [['rectFill', 0, 0, bg_w, 8, bottom_bg_color]]}] %}
+    {% endif %}
+    {% if gradient_on %}{% set ns.regions = ns.regions[:1] + lb.r + ns.regions[1:] %}
+    {% else %}{% set ns.regions = lb.r + ns.regions %}{% endif %}
+    {% set layout = {'version': 1, 'regions': ns.regions} %}
+    {% if effect | string | trim != '' %}{% set layout = dict(layout, effect=effect) %}
+    {% elif gradient_on %}{% set layout = dict(layout, backgroundColor=[0, 0, 0]) %}
+    {% else %}{% set layout = dict(layout, backgroundColor=background_color) %}{% endif %}
+    {{ {'layout': layout, 'repeat': my_repeat | int(0), 'durationMs': (my_duration | int(0)) * 1000,
+        'lifetimeMs': (my_lifetime | int(0)) * 1000, 'lifetimeExpiry': lifetime_expiry} }}
+  single_payload: >-
+    {% set v = top_value %}
+    {% set is_list = v is sequence and v is not string and v is not mapping %}
+    {% set t = v if is_list else (v | string | trim if top_source != 'none' else '') %}
+    {% set main_icon = enlarged_icon | string | trim %}
+    {% if main_icon in ['', 'None'] %}{% set main_icon = my_icon | string | trim %}{% endif %}
+    {% if main_icon in ['', 'None'] %}{% set main_icon = top_icon | string | trim %}{% endif %}
+    {% if top_rainbow %}{% set c = 'palette' %}
+    {% elif top_use_threshold %}{% set c = top_low_color if (top_number | float(0)) < (top_threshold_value | float(0)) else top_high_color %}
+    {% else %}{% set c = top_color %}{% endif %}
+    {% set p = {'text': t, 'font': top_font, 'textColor': c, 'textAlign': text_align, 'textCase': text_case,
+      'scroll': 'static' if not scrolling else {'speed': scroll_speed | int(100)},
+      'repeat': my_repeat | int(0), 'durationMs': (my_duration | int(0)) * 1000,
+      'lifetimeMs': (my_lifetime | int(0)) * 1000, 'lifetimeExpiry': lifetime_expiry} %}
+    {% if main_icon not in ['', 'None'] %}{% set p = dict(p, icon=main_icon, iconMode=icon_mode) %}{% endif %}
+    {% if top_rainbow %}{% set p = dict(p, palette='Rainbow') %}{% endif %}
+    {% if top_bg_enabled %}
+      {% set p = dict(p, backgroundColor=top_bg_color) %}
+    {% elif effect | string | trim != '' %}
+      {% set p = dict(p, effect=effect) %}
+    {% elif use_gradient %}
+      {% set g = namespace(cmds=[]) %}
+      {% for y in range(8) %}
+        {% set row = namespace(rgb=[]) %}
+        {% for i in [0, 1, 2] %}
+          {% set row.rgb = row.rgb + [(gradient_top[i] + (gradient_bottom[i] - gradient_top[i]) * y / 7) | round(0) | int] %}
+        {% endfor %}
+        {% set g.cmds = g.cmds + [['line', 0, y, 25, y, row.rgb]] %}
+      {% endfor %}
+      {% set p = dict(p, backgroundColor=[0, 0, 0], draw=g.cmds, textInFront=true) %}
+    {% else %}
+      {% set p = dict(p, backgroundColor=background_color) %}
+    {% endif %}
+    {{ p }}
+
+actions:
+  - choose:
+      - conditions:
+          - {condition: trigger, id: 'On'}
+        sequence:
+          - repeat:
+              for_each: '{{ targets }}'
+              sequence:
+                - &send
+                  choose:
+                    - conditions:
+                        - {condition: template, value_template: '{{ one_line }}'}
+                      sequence:
+                        - wait_for_trigger:
+                            - trigger: mqtt
+                              topic: "{{ repeat.item ~ '/state/settings' }}"
+                          timeout: {seconds: 2}
+                          continue_on_timeout: true
+                        - variables:
+                            enlarge_apps: >-
+                              {% set t = wait.trigger %}
+                              {% set j = t.payload_json if t is not none else none %}
+                              {{ j.enlargeApps if (j is mapping and 'enlargeApps' in j) else true }}
+                        - action: mqtt.publish
+                          data:
+                            qos: 0
+                            retain: false
+                            topic: "{{ repeat.item ~ '/cmd/apps/pushed/' ~ app_name }}"
+                            payload: '{{ (single_payload if enlarge_apps | bool else layout_payload) | tojson }}'
+                  default:
+                    - action: mqtt.publish
+                      data:
+                        qos: 0
+                        retain: false
+                        topic: "{{ repeat.item ~ '/cmd/apps/pushed/' ~ app_name }}"
+                        payload: '{{ layout_payload | tojson }}'
+                - &switch
+                  action: mqtt.publish
+                  data:
+                    qos: 0
+                    retain: false
+                    topic: "{{ repeat.item ~ '/cmd/apps/switch' }}"
+                    payload: '{{ app_name }}'
+      - conditions:
+          - {condition: trigger, id: 'Off'}
+        sequence:
+          - repeat:
+              for_each: '{{ targets }}'
+              sequence:
+                - action: mqtt.publish
+                  data:
+                    qos: 0
+                    retain: false
+                    topic: "{{ repeat.item ~ '/cmd/apps/pushed/' ~ app_name }}"
+                    payload: ''
+      - conditions:
+          - {condition: trigger, id: Changes}
+          - {condition: state, entity_id: !input toggle_helper, state: 'on'}
+          - condition: template
+            value_template: >-
+              {{ trigger.to_state is not none and (trigger.entity_id in power_sensors
+                 or trigger.to_state.state not in ['unavailable', 'unknown']) }}
+        sequence:
+          - repeat:
+              for_each: '{{ targets }}'
+              sequence:
+                - *send
+                - {condition: template, value_template: '{{ switch_to_app == true }}'}
+                - *switch
+      - conditions:
+          - {condition: trigger, id: Refresh}
+          - {condition: template, value_template: '{{ refresh_every_minute == true }}'}
+          - {condition: state, entity_id: !input toggle_helper, state: 'on'}
+        sequence:
+          - repeat:
+              for_each: '{{ targets }}'
+              sequence:
+                - *send
